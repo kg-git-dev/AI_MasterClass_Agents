@@ -402,10 +402,10 @@ Do NOT text me for:
  <div class="cmd edit"><pre><span class="k">EMAIL_ADDRESS</span> = "mybakery.alerts@gmail.com"
 <span class="k">EMAIL_APP_PASSWORD</span> = "abcd efgh ijkl mnop"</pre></div>
  <h3>3. Run it</h3>
- <div class="cmd win"><pre>python step5_read_inbox.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step5_read_inbox.py</pre><button>Copy</button></div>
+  <div>Open <b>step5_read_inbox.py</b> in Thonny. Run it by pressing the green button on top.</div>
+
  <div class="out"><div class="lbl">You should see your newest emails</div><pre>Connecting to imap.gmail.com as mybakery.alerts@gmail.com ...
-<b>Connected!</b> Your inbox has 4 emails. The 5 newest:
+<b>Connected!</b> Your inbox has 10 emails. The 5 newest:
 
   #4      The Gmail Team <mail-noreply@google.com>  Tips for using your new inbox
   #3      Pat Jones <pat@example.com>               Hello from my phone</pre></div>
@@ -428,21 +428,21 @@ Do NOT text me for:
 <section class="step" id="step-6" data-title="Send yourself an alert" data-time="15 min">
  <div class="shead"><span class="num">STEP 6</span><span class="tag">Act</span><span class="time">about 15 minutes</span></div>
  <h2>Send yourself an alert</h2>
- <p class="why">The agent's "hands". We send a message to your phone. In class we use <b>ntfy</b>, a free notification app with no account needed. Real SMS through Twilio is optional.</p>
+ <p class="why">The agent's "hands". We send a message to your phone. In class we use <b>ntfy</b>, a free notification app with no account needed. We will explore real SMS through Twilio time permitting.</p>
  <div class="loopmini"><div>Perceive ✓</div><div>Think ✓</div><div class="here"><b>Act</b>you are here</div><div>Remember</div></div>
- <h3>1. Set up ntfy on your phone</h3>
+ <h3>1. Set up ntfy on your computer</h3>
  <ol class="do">
-  <li>Install <b>ntfy</b> from the App Store or Google Play.</li>
-  <li>Tap <b>+</b> and subscribe to a <b>hard-to-guess topic name</b>, like <code>bakery-alerts-7Kq92xZ</code>. Anyone who knows the name can read the alerts, so don't use your business name.</li>
-  <li>Allow notifications when your phone asks.</li>
+  <li>Navigate to <b><a href="https://ntfy.sh/ai-master-class">NTFY</a></b></li></li>
+  <li>Allow notifications when your computer asks.</li>
+  </ol></li>
  </ol>
  <h3>2. Put the topic in settings.py</h3>
  <div class="cmd edit"><pre><span class="k">ALERT_METHOD</span> = "ntfy"
-<span class="k">NTFY_TOPIC</span> = "bakery-alerts-7Kq92xZ"</pre></div>
+<span class="k">NTFY_TOPIC</span> = "ai-master-class"</pre>
+</div>
  <h3>3. Send a test</h3>
- <div class="cmd win"><pre>python step6_send_alert.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step6_send_alert.py</pre><button>Copy</button></div>
- <div class="out"><div class="lbl">Your phone buzzes with</div><pre>AI Email Agent
+  <div>Open <b>step6_send_alert.py</b> in Thonny. Run it by pressing the green button on top.</div>
+ <div class="out"><div class="lbl">You will see</div><pre>AI Email Agent
 Hello from your AI agent! If you can read this, Step 6 works.</pre></div>
  <div class="note"><b>Want real SMS text messages instead?</b> That's the <a href="#step-10">bonus Step 10</a>: you'll connect Twilio and learn how APIs work along the way.</div>
  <div class="tips">
@@ -467,8 +467,7 @@ Hello from your AI agent! If you can read this, Step 6 works.</pre></div>
         <span class="k">remember(e["uid"])</span>                # 4. REMEMBER - don't check it twice
     time.sleep(60)                         # wait a minute, repeat forever</pre></div>
  <h3>Run your agent</h3>
- <div class="cmd win"><pre>python step7_agent.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step7_agent.py</pre><button>Copy</button></div>
+  <div>Open <b>step7_agent.py</b> in Thonny. Run it by pressing the green button on top.</div>
  <ol class="do">
   <li>From your phone, email your agent's Gmail with something angry: <i>"I waited an hour and my order was wrong. I want a refund."</i></li>
   <li>Then send something mild: <i>"Loved the coffee, see you Friday!"</i></li>
@@ -530,17 +529,17 @@ Mark as HIGH urgency if:
 <section class="step" id="step-9" data-title="Take it home" data-time="15 min">
  <div class="shead"><span class="num">STEP 9</span><span class="time">about 15 minutes</span></div>
  <h2>Take it home</h2>
- <p class="why">You built every piece yourself. Your instructor will also share the <b>finished app</b>: the same Perceive → Think → Act → Remember pieces, wrapped in a one-click installer and a friendly control panel in your browser.</p>
+ <p class="why">You built every piece yourself. Experiment and look through the code. Python is a really friendly language for beginners.</p>
  <div class="scroll"><table>
-  <thead><tr><th>What you built today</th><th>Where it lives in the finished app</th></tr></thead>
+  <thead><tr><th>What you built today</th></tr></thead>
   <tbody>
-   <tr><td>Steps 0–1: run a chatbot, check your computer</td><td><code>app/hardware.py</code>, plus a recommendation box in the control panel</td></tr>
-   <tr><td>Steps 2–3: run and switch brains</td><td><code>app/brains.py</code>, plus a "Download another model" button</td></tr>
-   <tr><td>Step 4: judge an email</td><td>The "Try this email" tester with 10 samples</td></tr>
-   <tr><td>Step 5: read the inbox</td><td><code>app/inbox.py</code>, plus a "Test connection" button</td></tr>
-   <tr><td>Step 6: send alerts</td><td><code>app/notify.py</code>, plus a "Send a test alert" button</td></tr>
-   <tr><td>Step 7: the loop</td><td><code>app/agent.py</code>, plus a Start/Stop button and a live activity log</td></tr>
-   <tr><td>Step 10: Twilio API (bonus)</td><td>The "Text message (Twilio SMS)" option in the control panel</td></tr>
+   <tr><td>Steps 0–1: run a chatbot, check your computer</td></tr>
+   <tr><td>Steps 2–3: run and switch brains</td></tr>
+   <tr><td>Step 4: judge an email</td></tr>
+   <tr><td>Step 5: read the inbox</td></tr>
+   <tr><td>Step 6: send alerts</td></tr>
+   <tr><td>Step 7: the loop</td></tr>
+   <tr><td>Step 10: Twilio API (bonus)</td></tr>
   </tbody></table></div>
  <h3>Before you use it for real</h3>
  <ul>
@@ -628,8 +627,7 @@ Mark as HIGH urgency if:
  <p>Phone numbers must be written as a plus sign, the country code (1 for the US), then the number, with no spaces, dashes or brackets. Save the file.</p>
 
  <h3>E. Open the API explorer</h3>
- <div class="cmd win"><pre>python step10_twilio_api.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step10_twilio_api.py</pre><button>Copy</button></div>
+  <div>Open <b>step10_twilio_api.py</b> in Thonny. Run it by pressing the green button on top.</div>
  <div class="out"><div class="lbl">You'll see a menu</div><pre>================  TWILIO API EXPLORER  ================
  PRACTICE (test keys - free, nothing is really sent)
    c   Show me a curl command to run by hand
@@ -730,6 +728,7 @@ Mark as HIGH urgency if:
   <li><b>Windows: curl prints something strange</b>: make sure you're in the black <code>cmd</code> window. In PowerShell, type <code>curl.exe</code> instead of <code>curl</code>.</li>
   <li><b>The text says "delivered" but nothing arrived</b>: check your phone's spam or "unknown senders" folder, and that the phone has signal.</li>
   <li><b>"Fill in the Twilio settings" when running Step 6</b>: one of the REAL key lines in settings.py is still empty, or you didn't save.</li>
+  <li>If you see this message, google it: <b>Permission to send an SMS has not been enabled for the region indicated by the 'To' number</b></li>
  </ul></details>
  <button class="done-btn" data-step="10">Mark step 10 done</button>
 </section>
