@@ -14,7 +14,7 @@ from datetime import datetime
 import settings
 from step4_judge_email import judge          # THINK
 from step5_read_inbox import emails_after, newest_uid   # PERCEIVE
-from step6_send_alert import send_alert      # ACT
+from step6_send_alert import send_alert, format_alert   # ACT
 
 MEMORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agent_memory.json")
 
@@ -48,8 +48,7 @@ while True:
         for e in emails_after(last_uid):                                  # 1. PERCEIVE
             decision = judge(e)                                           # 2. THINK
             if decision["alert"]:                                         # 3. ACT
-                send_alert(f"[{decision.get('urgency', '').upper()}] {decision.get('summary')}\n"
-                           f"From: {e['from']}\nSubject: {e['subject']}")
+                send_alert(format_alert(e, decision))
                 log(f"ALERT SENT  \"{e['subject']}\" - {decision.get('reason')}")
             else:
                 log(f"ignored     \"{e['subject']}\" - {decision.get('reason')}")

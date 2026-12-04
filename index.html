@@ -556,179 +556,138 @@ Mark as HIGH urgency if:
 </section>
 
 <!-- STEP 10 (BONUS) -->
-<section class="step" id="step-10" data-title="Bonus: real texts with Twilio" data-time="40 min">
- <div class="shead"><span class="num">STEP 10</span><span class="tag">Bonus · Act</span><span class="time">about 40 minutes · in class if there's time, or at home</span></div>
- <h2>Bonus: real text messages with Twilio</h2>
- <p class="why">Twilio is a company whose service sends real SMS text messages from code. Connecting it gives your agent real texts instead of ntfy pings, and it's the best way to understand <b>APIs</b>, the way almost every app on your phone talks to the internet. Every part below is written so you can do it alone at home.</p>
+<section class="step" id="step-10" data-title="Bonus: your agent on WhatsApp" data-time="30 min">
+ <div class="shead"><span class="num">STEP 10</span><span class="tag">Bonus · Act</span><span class="time">about 30 minutes · in class if there's time, or at home</span></div>
+ <h2>Bonus: your agent on WhatsApp</h2>
+ <p class="why">Right now your agent alerts you through ntfy. Here we give it WhatsApp: when an email matches your rules, the AI's alert lands in your WhatsApp chats. We use <b>Twilio</b>, a company that lets code send messages, and along the way you'll see how an <b>API</b> works. Every part is written so you can do it alone at home.</p>
+
+ <h3>Why WhatsApp and not ordinary text messages?</h3>
+ <p>In the US, phone carriers block texts sent from code until the business behind them is <b>registered</b>, even if the only person you're texting is yourself. Registration takes days to weeks. Twilio's free <b>WhatsApp Sandbox</b> works in about five minutes, so that's what we use.</p>
 
  <h3>What you'll need</h3>
  <ul>
-  <li>Steps 6 and 7 working (your agent already alerts you through ntfy).</li>
-  <li>Your cell phone, to receive a sign-up code and the test texts.</li>
-  <li>About 40 minutes. A credit card is <b>not</b> needed for the free trial.</li>
+  <li>Steps 5 and 7 working: your agent can read your inbox and judge emails.</li>
+  <li>WhatsApp on your phone.</li>
+  <li>About 30 minutes. No credit card is needed for the free Twilio trial.</li>
  </ul>
 
- <h3>What is an API?</h3>
- <p>Think of a restaurant. You don't walk into the kitchen; you give your order to a <b>waiter</b>, who brings back your food. An API (Application Programming Interface) is that waiter for programs.</p>
- <div class="scroll"><table>
-  <thead><tr><th>Restaurant</th><th>API</th><th>In our Twilio example</th></tr></thead>
-  <tbody>
-   <tr><td>The menu</td><td>The documentation: what you're allowed to ask for</td><td>"You can send a message, or ask about one"</td></tr>
-   <tr><td>The table number</td><td>The address (URL)</td><td><code>api.twilio.com/…/Messages.json</code></td></tr>
-   <tr><td>"I'd like to order" vs. "Where's my food?"</td><td><b>POST</b> (do something) vs. <b>GET</b> (tell me something)</td><td>POST sends a text, GET checks on it</td></tr>
-   <tr><td>Your order</td><td>The request details</td><td>From, To, Body</td></tr>
-   <tr><td>Proof you're a guest</td><td>Your keys (ID and secret token)</td><td>Account SID and Auth Token</td></tr>
-   <tr><td>The food, or "sorry, we're out"</td><td>The response, with a status code</td><td>201 = created, 401 = wrong password, 400 = bad request</td></tr>
-  </tbody></table></div>
- <p>You've already used an API: in Step 3 your code ordered an answer from Ollama at <code>127.0.0.1:11434</code>. Now we'll do it with a company on the internet.</p>
+ <div class="note"><b>The sandbox's two rules. Read these first.</b><br>
+ 1. <b>The 24-hour rule:</b> WhatsApp lets a business message you only within <b>24 hours of your last message to it</b>. So send the sandbox a quick "hi" each day the agent is running.<br>
+ 2. <b>The 3-day rule:</b> sandbox membership lasts <b>3 days</b>. After that, send your join code again (part B).<br>
+ That's fine for learning and testing. Part H explains how a business removes both limits.</div>
 
- <h3>Trial or paid? What it costs</h3>
+ <h3>An API in one minute</h3>
+ <p>Think of a restaurant. You don't walk into the kitchen; you give your order to a <b>waiter</b>, who brings back your food. An API is that waiter for programs. You've already used one: in Step 3 your code ordered answers from Ollama.</p>
  <div class="scroll"><table>
-  <thead><tr><th></th><th>Free trial (what we use)</th><th>Paid account (for your business later)</th></tr></thead>
+  <thead><tr><th>Restaurant</th><th>API</th><th>In this step</th></tr></thead>
   <tbody>
-   <tr><td>Cost</td><td>Free. Twilio gives you a small starting credit.</td><td>A US number is about $1–2 a month, plus about a cent per text. Check twilio.com/en-us/sms/pricing/us.</td></tr>
-   <tr><td>Who you can text</td><td>Only phone numbers you've <b>verified</b> (yours is verified at sign-up)</td><td>Any number</td></tr>
-   <tr><td>Message text</td><td>Starts with "Sent from your Twilio trial account"</td><td>Just your message</td></tr>
-   <tr><td>Paperwork</td><td>None</td><td>US carriers require you to register your business before texting (days to weeks, see part I)</td></tr>
+   <tr><td>The restaurant's address</td><td>The URL</td><td><code>api.twilio.com/…/Messages.json</code></td></tr>
+   <tr><td>"I'd like to order" vs. "Where's my food?"</td><td><b>POST</b> (do something) vs. <b>GET</b> (tell me something)</td><td>POST sends the WhatsApp message; GET checks whether it arrived</td></tr>
+   <tr><td>Proof you're a guest</td><td>Your keys</td><td>Account SID and Auth Token</td></tr>
+   <tr><td>Your order</td><td>The request details</td><td>From, To, and the message the AI wrote</td></tr>
   </tbody></table></div>
- <p>For an agent that texts only <b>you</b>, the free trial is all you need to learn and test.</p>
 
  <h3>A. Create your Twilio account</h3>
  <ol class="do">
-  <li>Go to <b>twilio.com/try-twilio</b>. Sign up with your name, email and a password, then click the link in the confirmation email Twilio sends you.</li>
-  <li>Enter your <b>cell number</b> and type in the code Twilio texts you. This makes it your first <b>verified number</b>, the one your agent will text.</li>
-  <li>Twilio asks a few "what are you building?" questions. Any answers are fine. If offered, choose <b>SMS</b> and <b>Python</b>.</li>
+  <li>Go to <b>twilio.com/try-twilio</b>. Sign up with your name, email and a password, then click the link in the confirmation email.</li>
+  <li>Enter your cell number and type in the code Twilio texts you.</li>
+  <li>Twilio asks a few "what are you building?" questions. Any answers are fine. If offered, choose <b>WhatsApp</b> and <b>Python</b>.</li>
   <li>You land on the <b>Console</b>, Twilio's control panel. Bookmark <b>console.twilio.com</b>.</li>
  </ol>
 
- <h3>B. Get your free trial phone number</h3>
+ <h3>B. Join the WhatsApp Sandbox from your phone</h3>
  <ol class="do">
-  <li>On the Console home page click <b>Get a phone number</b>. If you don't see it, use the left menu: <b>Phone Numbers → Manage → Buy a number</b>, and make sure <b>SMS</b> is ticked under capabilities.</li>
-  <li>Accept the number Twilio offers. It's free on the trial.</li>
-  <li>Write it down in the <code>+1…</code> form, for example <code>+13185550000</code>. This is the number your texts will come <b>from</b>.</li>
+  <li>In the Console's left menu, go to <b>Messaging → Try it out → Send a WhatsApp message</b>. (Can't see Messaging? Click <b>Explore Products</b> and pin <b>Messaging</b>.)</li>
+  <li>The page shows the <b>sandbox number</b>, usually <code>+1 415 523 8886</code>, and your personal <b>join code</b>, two words like <code>join happy-tiger</code>.</li>
+  <li>On your phone, open WhatsApp and start a new chat with the sandbox number (or scan the QR code on the page with your phone camera).</li>
+  <li>Send your join code exactly as shown, for example <code>join happy-tiger</code>.</li>
+  <li>Within seconds Twilio replies on WhatsApp to say you've joined. Your 24-hour window is now open.</li>
  </ol>
 
  <h3>C. Copy your keys</h3>
- <p>Twilio gives you two pairs of keys. They look alike, so label them carefully:</p>
  <ol class="do">
-  <li><b>Real keys</b>: on the Console home page, find <b>Account Info</b>. Copy the <b>Account SID</b> (starts with <code>AC</code>) and the <b>Auth Token</b> (click <b>Show</b> first).</li>
-  <li><b>Practice keys</b> (free, nothing is really sent): go to <b>Admin → Account management → API keys &amp; tokens</b> and scroll to <b>Test credentials</b>. Copy the test Account SID and test Auth Token.</li>
+  <li>Go back to the Console home page (click the Twilio logo) and find <b>Account Info</b>.</li>
+  <li>Copy the <b>Account SID</b> (starts with <code>AC</code>) and the <b>Auth Token</b> (click <b>Show</b> first).</li>
  </ol>
- <div class="note"><b>The Auth Token is a password.</b> Anyone who has it can send texts that you pay for. Never post it, email it, or share settings.py once it's filled in. If it ever leaks, change it on the same <b>API keys &amp; tokens</b> page.</div>
+ <div class="note"><b>The Auth Token is a password.</b> Anyone who has it can send messages that you pay for. Never post it, email it, or share settings.py once it's filled in. If it ever leaks, change it under <b>Admin → Account management → API keys &amp; tokens</b>.</div>
 
- <h3>D. Put everything in settings.py</h3>
- <p>Scroll to the <b>STEP 10</b> section at the bottom of settings.py and fill it in, keeping the quote marks:</p>
- <div class="cmd edit"><pre><span class="k">TWILIO_TEST_ACCOUNT_SID</span> = "AC…"      # practice keys (part C, step 2)
-<span class="k">TWILIO_TEST_AUTH_TOKEN</span> = "…"
-<span class="k">TWILIO_ACCOUNT_SID</span> = "AC…"           # real keys (part C, step 1)
-<span class="k">TWILIO_AUTH_TOKEN</span> = "…"
-<span class="k">TWILIO_FROM_NUMBER</span> = "+13185550000"  # your Twilio number (part B)
-<span class="k">MY_CELL_NUMBER</span> = "+13185551234"      # your verified cell (part A)</pre></div>
- <p>Phone numbers must be written as a plus sign, the country code (1 for the US), then the number, with no spaces, dashes or brackets. Save the file.</p>
+ <h3>D. Fill in settings.py</h3>
+ <p>Scroll to the <b>STEP 10</b> section at the bottom of settings.py. Keep the quote marks:</p>
+ <div class="cmd edit"><pre><span class="k">TWILIO_ACCOUNT_SID</span> = "AC…"             # part C
+<span class="k">TWILIO_AUTH_TOKEN</span> = "…"                # part C
+<span class="k">WHATSAPP_FROM</span> = "+14155238886"          # the sandbox number from part B
+<span class="k">MY_WHATSAPP_NUMBER</span> = "+13185551234"     # the phone that joined in part B</pre></div>
+ <p>Write numbers with a plus sign and the country code (1 for the US), with no spaces, dashes or brackets. Save the file.</p>
 
- <h3>E. Open the API explorer</h3>
-  <div>Open <b>step10_twilio_api.py</b> in Thonny. Run it by pressing the green button on top.</div>
- <div class="out"><div class="lbl">You'll see a menu</div><pre>================  TWILIO API EXPLORER  ================
- PRACTICE (test keys - free, nothing is really sent)
-   c   Show me a curl command to run by hand
-   1   Send a practice text from Python
-   2   Make it fail on purpose (magic numbers)
-   3   Use a wrong password on purpose
- REAL (trial keys - your phone buzzes)
-   4   Send a real text and watch its status change
-   5   Check on a message by its ID</pre></div>
- <p>Work through the options in order: type a letter or number and press <kbd>Enter</kbd>. After each one, press <kbd>Enter</kbd> to come back to the menu. <code>q</code> quits.</p>
-
- <h4>Option c: an API call by hand</h4>
- <p>It prints a ready-made <code>curl</code> command with your practice keys filled in. curl is a tool built into Windows and Mac that sends raw web requests. Copy the line, press <code>q</code> to quit, paste it and press <kbd>Enter</kbd>.</p>
- <div class="out"><div class="lbl">You get Twilio's raw answer, in JSON (shortened)</div><pre>{"sid": "SM…", "status": "<b>queued</b>", "from": "+15005550006", "to": "+13185551234", "body": "Hello from curl", "price": null, …}</pre></div>
- <p>That's the whole secret of APIs: send a few lines of text to an address, and get a few lines of text back.</p>
-
- <h4>Option 1: the same thing from Python</h4>
- <div class="out"><div class="lbl">It shows the request and response side by side</div><pre>----------------------------- REQUEST (what we send) -----------------------------
-  POST https://api.twilio.com/2010-04-01/Accounts/AC…/Messages.json
-  From    : +15005550006
-  To      : +13185551234
------------------------------ RESPONSE (what comes back) -------------------------
-  Status code: <b>201</b>  (Created - your message was accepted)
-  sid        : SM…
-  status     : queued</pre></div>
-
- <h4>Options 2 and 3: break it on purpose</h4>
- <p>Twilio provides "magic" test numbers that always fail in a specific way. Option 2 tries them; option 3 uses a wrong password:</p>
- <div class="out"><div class="lbl">You should see errors like</div><pre>  Texting an invalid phone number (+15005550001)
-     -> status <b>400</b>, Twilio error 21211: Invalid 'To' Phone Number
-
-  Status code: <b>401</b>  (Unauthorized - wrong ID or password)
-  Twilio error code : 20003</pre></div>
- <p>Every error has a code you can look up at <b>twilio.com/docs/errors</b>. Reading error codes is 80% of working with any API.</p>
-
- <h4>Option 4: a real text</h4>
- <p>Your phone buzzes, and the explorer keeps asking Twilio "how is my message doing?" (a GET request) until it's done:</p>
- <div class="out"><div class="lbl">You should see the status change</div><pre>  GET .../Messages/SM…   ->   status: queued
-  GET .../Messages/SM…   ->   status: sent
-  GET .../Messages/SM…   ->   status: <b>delivered</b>   price: -0.0083 USD</pre></div>
- <p>In the Console, <b>Monitor → Logs → Messaging</b> lists every message you've sent, with its status and any error code.</p>
-
- <h4>Option 5: look a message up</h4>
- <p>Paste a message ID (it starts with <code>SM</code>) and Twilio tells you everything about it. This is a pure GET: asking, not doing.</p>
-
- <h3>F. Give your agent real SMS</h3>
+ <h3>E. Run your agent with WhatsApp alerts</h3>
+ <p>This is your Step 7 agent with new "hands". It watches your inbox, the AI judges every new email against <b>your rules</b>, and when one matters the alert goes to <b>WhatsApp</b> instead of ntfy. Make sure Ollama is running and stop the Step 7 agent first if it's still going (<kbd>Ctrl</kbd> + <kbd>C</kbd>).</p>
+ <div class="cmd win"><pre>python step10_whatsapp_agent.py</pre><button>Copy</button></div>
+ <div class="cmd mac"><pre>python3 step10_whatsapp_agent.py</pre><button>Copy</button></div>
+ <div class="out"><div class="lbl">It starts by checking your WhatsApp window, then watches your inbox</div><pre>[15:00:41] WhatsApp window open for 23.8 more hours (send the sandbox 'hi' to reset it to 24).
+[15:00:42] Agent started. Brain: llama3.2:3b. Watching mybakery.alerts@gmail.com. Alerts go to WhatsApp.
+[15:00:42] Checking every 60 seconds. Send yourself an email to test! (Ctrl+C to stop)</pre></div>
+ <h3>F. Test it with real emails</h3>
  <ol class="do">
-  <li>In settings.py change the alert method and save:</li>
+  <li>From your phone or another email account, email your agent's Gmail something angry: <i>"Second time my order is wrong. I want a refund today."</i></li>
+  <li>Then send something mild: <i>"Loved the coffee, see you Friday!"</i></li>
+  <li>Within about a minute, WhatsApp buzzes for the first email and not the second.</li>
  </ol>
- <div class="cmd edit"><pre><span class="k">ALERT_METHOD</span> = "twilio"</pre></div>
- <ol class="do" start="2">
-  <li>Test it alone with Step 6: <span class="win"><code>python step6_send_alert.py</code></span><span class="mac"><code>python3 step6_send_alert.py</code></span>. A real text should arrive.</li>
-  <li>Run your agent with Step 7 and email it something angry, as before. This time you get a real text.</li>
-  <li>To go back to ntfy, set <code>ALERT_METHOD = "ntfy"</code> again.</li>
- </ol>
- <p>Notice that you didn't touch the agent's thinking or its inbox reading. You swapped its "hands" with one line, which is why good agents are built from separate pieces.</p>
+ <div class="out"><div class="lbl">The terminal shows</div><pre>[15:01:43] <b>WHATSAPP SENT</b>  "Order wrong AGAIN" - Customer is very upset and asks for a refund
+[15:01:43]                delivered
+[15:01:44] ignored        "Loved the coffee" - Mild, positive feedback</pre></div>
+ <div class="out"><div class="lbl">And WhatsApp shows the alert the AI wrote</div><pre><b>AI Email Agent</b> - HIGH urgency
+Refund requested today or no further business
 
- <h3>G. Text someone else (optional)</h3>
- <p>On a trial account, every person you text must be verified first, for example a business partner:</p>
+From: Pat Jones &lt;pat@example.com&gt;
+Subject: Order wrong AGAIN
+Why: Customer is very upset, angry, threatens to leave, or asks for a refund</pre></div>
+ <p>What happens behind the scenes for each alert: the agent sends <b>one POST request</b> to Twilio's address with From, To and the AI's message, then asks "did it arrive?" with <b>GET requests</b> until Twilio says <code>delivered</code>. If WhatsApp refuses it, the log says why and how to fix it.</p>
+ <p>Compare it with <code>step7_agent.py</code>: the Perceive, Think and Remember parts are identical. Only the <b>Act</b> line changed, from ntfy to WhatsApp. That's why good agents are built from separate pieces.</p>
+ <div class="tip"><h4>Shortcut</h4><p>setting <code>ALERT_METHOD = "whatsapp"</code> in settings.py makes the Step 7 agent use WhatsApp too. The Step 10 agent adds the window check and delivery reports.</p></div>
+
+ <h3>G. Keeping it running</h3>
+ <ul>
+  <li><b>Say "hi" to the sandbox every day</b> the agent runs. That keeps the 24-hour window open.</li>
+  <li><b>Re-send your join code every 3 days.</b> Each time the agent starts, its first line tells you how long your window has left.</li>
+  <li>Every message ever sent is listed in the Console under <b>Monitor → Logs → Messaging</b>, with its status.</li>
+  <li>Sandbox messages use a little of your free trial credit.</li>
+ </ul>
+
+ <h3>H. Using it for your business</h3>
+ <p>The sandbox is for testing. To message customers or staff without the two rules, a business sets up its own <b>WhatsApp sender</b>:</p>
  <ol class="do">
-  <li>In the Console go to <b>Phone Numbers → Manage → Verified Caller IDs</b> and click <b>Add a new Caller ID</b>.</li>
-  <li>Enter their number. Twilio texts or calls them a code, which they read out to you.</li>
-  <li>Put their number in <code>MY_CELL_NUMBER</code> and run Step 6 again.</li>
+  <li><b>Upgrade</b> your Twilio account and add a payment method.</li>
+  <li>In the Console, go to <b>Messaging → Senders → WhatsApp senders</b> and register a number. You link it to a free <b>Meta Business</b> account, and your business name is reviewed. This usually takes a few days.</li>
+  <li>To message someone who hasn't written to you in the last 24 hours, WhatsApp requires a pre-approved <b>message template</b>, for example "New alert: {{1}}". Templates are created in the Console and reviewed by WhatsApp.</li>
+  <li>Until that's done, the sandbox (or ntfy) works fine for alerting yourself.</li>
  </ol>
 
- <h3>H. When something goes wrong: error codes</h3>
+ <h3>When something goes wrong</h3>
  <div class="scroll"><table>
-  <thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead>
+  <thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
   <tbody>
-   <tr><td class="nw">20003</td><td>Wrong Account SID or Auth Token</td><td>Copy them again. Practice options (c, 1–3) use the TEST keys; options 4–5 and the agent use the REAL keys.</td></tr>
-   <tr><td class="nw">21211</td><td>The "To" number isn't a valid phone number</td><td>Use the <code>+13185551234</code> format, with no spaces or dashes.</td></tr>
-   <tr><td class="nw">21212</td><td>The "From" number is invalid</td><td>Check <code>TWILIO_FROM_NUMBER</code> is exactly your Twilio number from part B.</td></tr>
-   <tr><td class="nw">21608</td><td>Trial account, number not verified</td><td>Verify it first (part G).</td></tr>
-   <tr><td class="nw">21610</td><td>That phone replied STOP and unsubscribed</td><td>Text <b>START</b> from that phone to your Twilio number.</td></tr>
-   <tr><td class="nw">21614</td><td>The number isn't a mobile phone (e.g. a landline)</td><td>Use a cell number.</td></tr>
-   <tr><td class="nw">21408</td><td>Texting that country isn't switched on</td><td>Console → Messaging → Settings → Geo permissions.</td></tr>
-   <tr><td class="nw">30003 / 30005</td><td>The phone is off, out of signal, or the number doesn't exist</td><td>Check the number and that the phone is on.</td></tr>
-   <tr><td class="nw">30007</td><td>The phone carrier filtered it as possible spam</td><td>Make the text plainer (fewer links and capitals).</td></tr>
-   <tr><td class="nw">30032 / 30034</td><td>Paid account, business texting not registered yet</td><td>Finish registration (part I).</td></tr>
+   <tr><td class="nw">error 20003 / 401</td><td>Wrong Account SID or Auth Token</td><td>Copy both again from the Console home page (part C).</td></tr>
+   <tr><td class="nw">error 63015</td><td>Your phone isn't in the sandbox, or joined more than 3 days ago</td><td>Send your join code to the sandbox again (part B).</td></tr>
+   <tr><td class="nw">error 63016</td><td>More than 24 hours since you last messaged the sandbox</td><td>Send "hi" to the sandbox on WhatsApp, then try again.</td></tr>
+   <tr><td class="nw">error 63007</td><td>WHATSAPP_FROM isn't your sandbox number</td><td>Copy the number from the sandbox page (part B).</td></tr>
+   <tr><td class="nw">error 21211</td><td>MY_WHATSAPP_NUMBER isn't a valid number</td><td>Write it like <code>+13185551234</code>.</td></tr>
+   <tr><td>"No message from your phone to the sandbox yet"</td><td>You haven't joined from the number in settings.py</td><td>Check MY_WHATSAPP_NUMBER matches the phone that sent the join code.</td></tr>
+   <tr><td>"The AI didn't answer"</td><td>Ollama isn't running</td><td>Open the Ollama app, then run it again.</td></tr>
   </tbody></table></div>
- <p>Anything else: look the code up at <b>twilio.com/docs/errors</b>, or open the message in <b>Monitor → Logs → Messaging</b>.</p>
-
- <h3>I. Using it for your business</h3>
- <ol class="do">
-  <li><b>Upgrade</b> the account (top of the Console) and add a payment method. This removes the trial message and lets you text any number.</li>
-  <li><b>Register for business texting.</b> US carriers block texts from unregistered business numbers. Choose one: <b>toll-free verification</b> (for a toll-free number, often the simpler path for a small business) or <b>A2P 10DLC</b> registration (for a local number). Both are under <b>Messaging → Regulatory compliance</b> in the Console, involve a small fee, and approval takes days to weeks.</li>
-  <li>Until it's approved, keep ntfy as your agent's alert method. It works the whole time.</li>
- </ol>
+ <p>Any other code: look it up at <b>twilio.com/docs/errors</b>.</p>
 
  <div class="tips">
-  <div class="tip"><h4>"Your driver is here"</h4><p>When a delivery or ride app texts you, it's very often an API call like the one you just made. The app's code asks a texting service to send it, in a fraction of a second.</p></div>
-  <div class="tip"><h4>Code from 2010 still works</h4><p>See <code>2010-04-01</code> in the address? That's the version of Twilio's API. They've kept it working for over 15 years so nobody's code breaks. Keeping old code working is a promise good APIs make.</p></div>
-  <div class="tip"><h4>"418: I'm a teapot"</h4><p>Status codes are a shared language across the whole web: 200 OK, 404 Not Found, 500 Server Error. There's even an April Fools' code from 1998, 418 "I'm a teapot", and some websites still answer with it for fun.</p></div>
-  <div class="tip"><h4>Scrambled isn't secret</h4><p>Your keys are sent in a format called Base64, which only re-spells them and doesn't hide them. What actually keeps them secret is the "S" in HTTPS, which encrypts everything on the way.</p></div>
+  <div class="tip"><h4>Over 2 billion people</h4><p>WhatsApp is the world's most popular messaging app. In much of Latin America, Europe, Africa and India, customers expect businesses to be reachable there, not by text message.</p></div>
+  <div class="tip"><h4>"Your driver is here"</h4><p>When a delivery app messages you, it's very often an API call just like yours: the app's code asks a messaging service to send it, in a fraction of a second.</p></div>
+  <div class="tip"><h4>Code from 2010 still works</h4><p>See <code>2010-04-01</code> in the address? That's the version of Twilio's API. They've kept it working for over 15 years so nobody's code breaks.</p></div>
+  <div class="tip"><h4>Why the 24-hour rule?</h4><p>It's WhatsApp's spam shield. A business can chat freely once <i>you</i> start the conversation, but to message you out of the blue it must use a template WhatsApp has reviewed.</p></div>
  </div>
  <details><summary>Stuck?</summary><ul>
-  <li><b>403 when checking a message</b>: test keys can only send practice texts, not look them up. Use real keys for option 5.</li>
-  <li><b>Windows: curl prints something strange</b>: make sure you're in the black <code>cmd</code> window. In PowerShell, type <code>curl.exe</code> instead of <code>curl</code>.</li>
-  <li><b>The text says "delivered" but nothing arrived</b>: check your phone's spam or "unknown senders" folder, and that the phone has signal.</li>
-  <li><b>"Fill in the Twilio settings" when running Step 6</b>: one of the REAL key lines in settings.py is still empty, or you didn't save.</li>
-  <li>If you see this message, google it: <b>Permission to send an SMS has not been enabled for the region indicated by the 'To' number</b></li>
+  <li><b>Twilio's reply never arrived after the join code</b>: check you sent it to the sandbox number exactly as shown, including <code>join</code>, with no extra words.</li>
+  <li><b>It says "delivered" but you don't see it</b>: look for the chat with the sandbox number, not a new contact. WhatsApp may file it under a number you haven't saved.</li>
+  <li><b>"Fill in … in settings.py"</b>: one of the four STEP 10 lines is still empty, or you didn't save the file.</li>
+  <li><b>An email you expected an alert for says "ignored"</b>: your rules decided it isn't worth a message. Make the rule more specific (Step 8) and send it again.</li>
+  <li><b>Nothing happens after sending an email</b>: wait a full minute and check it isn't in Spam. The agent only reacts to emails that arrive after it started.</li>
  </ul></details>
  <button class="done-btn" data-step="10">Mark step 10 done</button>
 </section>
