@@ -127,7 +127,7 @@ footer{background:var(--panel);padding-block:28px;font-size:14px;color:var(--mut
  <div class="wrap">
   <div>
    <h1>Build your first AI agent, one piece at a time</h1>
-   <p class="lede">Start with your own private chatbot in ten minutes. Then build an assistant that reads your email, decides what matters using rules you write in plain English, and alerts your phone. Every step works on its own before you move to the next.</p>
+   <p class="lede">Build an assistant that reads your email, decides what matters using rules you write in plain English, and alerts your phone. Every step works on its own before you move to the next.</p>
   </div>
   <div>
    <div class="facts"><span><b>10 steps + a Twilio bonus</b></span><span><b>No coding</b> experience needed</span><span><b>Free</b>: runs on your own computer</span></div>
@@ -195,7 +195,6 @@ pulling 2f8c3d137f24: 100% ▕████████████████�
   <li><b>"ollama is not recognized / command not found"</b>: close the terminal and open a new one. On a Mac, make sure you opened Ollama from Applications once.</li>
   <li><b>"could not connect to ollama"</b>: open the Ollama app (Start menu or Applications) and try again.</li>
   <li><b>Very old computer, or it's painfully slow</b>: try the tiny version, <code>ollama run gemma3:270m</code> (0.3 GB). It's silly but it proves the point.</li>
-  <li><b>Download is very slow</b>: share a neighbour's screen for now and let yours finish in the background.</li>
  </ul></details>
  <button class="done-btn" data-step="0">Mark step 0 done</button>
 </section>
@@ -204,51 +203,30 @@ pulling 2f8c3d137f24: 100% ▕████████████████�
 <section class="step" id="step-1" data-title="Get ready + know your computer" data-time="25 min">
  <div class="shead"><span class="num">STEP 1</span><span class="tag">AI brain</span><span class="time">about 25 minutes</span></div>
  <h2>Get ready, then know your computer</h2>
- <p class="why">Our agent is written in <b>Python</b>, so we install that and unzip the class files. Then we measure your computer and pick the brain that fits it best. An AI model has to fit in your computer's memory, the way a recipe book has to fit on your kitchen counter.</p>
+ <p class="why">Our agent is written in <b>Python</b>, so we install that and unzip the class files. Then we measure your computer and pick the brain that fits it best. We use Thonny because it makes installing and running Python really easy.</p>
 
- <h3>1. Install Python</h3>
+ <h3>1. Install Python/Thonny</h3>
  <ol class="do">
-  <li>Go to <b>python.org/downloads</b> and click the big yellow <b>Download Python</b> button.</li>
-  <li class="win">Run the installer. <b>Important:</b> on the first screen tick <b>"Add python.exe to PATH"</b>, then click <b>Install Now</b>.</li>
-  <li class="mac">Open the downloaded <code>.pkg</code> file and click Continue until it finishes.</li>
+  <li class="win">Click here: <a href="https://thonny.org/"><b>DOWNLOAD THONNY</b></a> and click the <b>Download for Windows</b> button at the top right.</li>
+  <li class="mac">Click here: <a href="https://thonny.org/"><b>DOWNLOAD THONNY</b></a> and click the <b>Download for Mac</b> button at the top right.</li>
  </ol>
 
  <h3>2. Unzip the class files</h3>
  <ol class="do">
-  <li>Download <b>my-first-agent.zip</b> from the link your instructor shared (or copy it from the USB stick).</li>
+  <li>Download <b>my-first-agent.zip</b> from this link: <a href="https://github.com/kg-git-dev/AI_MasterClass_Agents/blob/main/my-first-agent.zip">DOWNLOAD</a></li>
   <li class="win">Right-click it → <b>Extract All…</b> → <b>Extract</b>. Move the <b>my-first-agent</b> folder to your Desktop.</li>
   <li class="mac">Double-click it to unzip. Move the <b>my-first-agent</b> folder to your Desktop.</li>
  </ol>
 
- <h3>3. Open a terminal inside that folder</h3>
- <ol class="do win">
-  <li>Open the <b>my-first-agent</b> folder in File Explorer.</li>
-  <li>Click once in the <b>address bar</b> at the top (where the folder path is), type <code>cmd</code> and press <kbd>Enter</kbd>. A black window opens, already "standing" in your folder.</li>
- </ol>
- <ol class="do mac">
-  <li>Open Terminal (<kbd>Cmd</kbd> + <kbd>Space</kbd>, type <b>Terminal</b>, press <kbd>Enter</kbd>).</li>
-  <li>Type <code>cd</code> followed by a space, then <b>drag the my-first-agent folder</b> into the Terminal window and press <kbd>Enter</kbd>.</li>
- </ol>
- <p>Check that Python works. Type this and press <kbd>Enter</kbd>:</p>
- <div class="cmd win"><pre>python --version</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 --version</pre><button>Copy</button></div>
- <div class="out"><div class="lbl">You should see something like</div><pre>Python 3.13.1</pre></div>
-
  <h3>4. Know how to edit settings.py</h3>
- <p><code>settings.py</code> is the <b>only file you'll ever edit</b>. Open it with <b>IDLE</b>, the simple editor that comes with Python:</p>
- <p class="win">Right-click <code>settings.py</code> → <b>Edit with IDLE</b> (on Windows 11, click <b>Show more options</b> first). Notepad works too.</p>
- <p class="mac">Right-click <code>settings.py</code> → <b>Open With</b> → <b>IDLE</b>. Don't use TextEdit: it secretly turns "straight quotes" into “curly quotes”, which Python can't read.</p>
- <p>After any change, press <span class="win"><kbd>Ctrl</kbd>+<kbd>S</kbd></span><span class="mac"><kbd>Cmd</kbd>+<kbd>S</kbd></span> to save.</p>
- <details><summary>Stuck on parts 1–4?</summary><ul>
-  <li class="win"><b>"python is not recognized"</b>: you missed the "Add python.exe to PATH" box. Run the installer again, choose <b>Modify</b> → Next → tick <b>Add Python to environment variables</b>. Then close and reopen the black window.</li>
-  <li class="win">If <code>python</code> opens the Microsoft Store, type <code>py</code> instead of <code>python</code> in every command.</li>
-  <li class="mac"><b>A popup asks to install "command line developer tools"</b>: click Install, wait, then try again.</li>
-  <li>The terminal isn't "in" the folder: close it and redo part 3. Typing <span class="win"><code>dir</code></span><span class="mac"><code>ls</code></span> should list files starting with <code>step1_…</code>.</li>
- </ul></details>
+<p><code>settings.py</code> is the <b>only file you'll ever edit</b>. Open it with <b>Thonny</b>:</p>
+<p class="win">Right-click <code>settings.py</code> → <b>Open with</b> → <b>Thonny</b> (on Windows 11, click <b>Show more options</b> first). You can also open Thonny first, then select <b>File → Open...</b> and choose <code>settings.py</code>.</p>
+<p class="mac">Open <b>Thonny</b> from Applications or Spotlight, then select <b>File → Open...</b> and choose <code>settings.py</code>. Don't use TextEdit: it secretly turns "straight quotes" into “curly quotes”, which Python can't read.</p>
+<p>After any change, press <span class="win"><kbd>Ctrl</kbd>+<kbd>S</kbd></span><span class="mac"><kbd>Cmd</kbd>+<kbd>S</kbd></span> to save.</p>
 
  <h3>5. Run the computer check</h3>
- <div class="cmd win"><pre>python step1_check_computer.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step1_check_computer.py</pre><button>Copy</button></div>
+ <p>Select <b>File → Open...</b> and choose <code>step1_check_computer.py</code></p>
+ <p>Press the <b>Green Play</b> button on the top left of thonny</p>
  <div class="out"><div class="lbl">You'll see a report like this (yours will differ)</div><pre>=================  YOUR COMPUTER  =================
   Processor       : Intel(R) Core(TM) i5-1235U (12 cores)
   Memory (RAM)    : 16 GB total, 7 GB free right now
@@ -285,7 +263,7 @@ pulling 2f8c3d137f24: 100% ▕████████████████�
   </tbody></table></div>
  <p>The "b" means <b>billion</b>. A 3b model has about 3 billion "dials" (called parameters) that were tuned during training. More dials usually means better judgment, but it needs more memory and runs slower.</p>
 
- <h3>7. Write your choice into settings.py</h3>
+ <h3>7. Write your choice into settings.py. <i>Default llama3.2:3b is already set</i></h3>
  <ol class="do"><li>Open <code>settings.py</code> (part 4 above).</li><li>Change the MODEL line to the suggested brain, keeping the quote marks, then save.</li></ol>
  <div class="cmd edit"><pre><span class="k">MODEL</span> = "llama3.2:3b"</pre></div>
 
@@ -335,8 +313,7 @@ writing manifest
  <div class="shead"><span class="num">STEP 3</span><span class="tag">AI brain</span><span class="time">about 20 minutes</span></div>
  <h2>Talk to the brain from code</h2>
  <p class="why">Chatting is nice, but an agent needs <i>code</i> to ask the questions. This 10-line program does what you just did by hand, and it measures how fast your computer "thinks".</p>
- <div class="cmd win"><pre>python step3_ask_the_model.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step3_ask_the_model.py</pre><button>Copy</button></div>
+ <h4>Open step3_ask_the_model in Thonny. Run it by pressing the green button on top.</h4>
  <p>Type any question (or just press <kbd>Enter</kbd> for a sample one).</p>
  <div class="out"><div class="lbl">You should see the answer, then a speed report</div><pre>--------------------------------------------------
   Loading the brain into memory : 3.4 seconds  (much faster the 2nd time!)
@@ -372,8 +349,7 @@ writing manifest
  <h2>Teach it to judge an email</h2>
  <p class="why">This is the agent's "thinking". We give the AI a job description with <b>your rules</b>, show it an email, and make it answer in a fixed format: <i>alert yes or no, why, how urgent, and a one-line summary</i>.</p>
  <div class="loopmini"><div>Perceive</div><div class="here"><b>Think</b>you are here</div><div>Act</div><div>Remember</div></div>
- <div class="cmd win"><pre>python step4_judge_email.py</pre><button>Copy</button></div>
- <div class="cmd mac"><pre>python3 step4_judge_email.py</pre><button>Copy</button></div>
+ <h4>Open step4_judge_email.py in Thonny. Run it by pressing the green button on top.</h4>
  <div class="out"><div class="lbl">You should see a verdict for each email</div><pre><b>>>> WOULD TEXT YOU</b>   |  "Invoice INV-20931"
     why     : Invoice exceeds $500 threshold
     urgency : high
